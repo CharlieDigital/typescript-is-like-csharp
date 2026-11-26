@@ -78,6 +78,21 @@ EF Core has always been one of the biggest draws of .NET for building business a
 
 It models the Unit of Work pattern, provides typed runtime queries, performs nearly as well as hand-rolled SQL, and is still flexible enough to be used with raw SQL when needed.
 
+```csharp{3,5,12}
+// Every property and join is checked by the compiler against the entity model
+var seniors = await db.Candidates
+  .Where(c => c.Yoe >= 5 && c.Position.IsOpen)
+  .OrderByDescending(c => c.Yoe)
+  .Select(c => new CandidateSummary(c.Email, c.Position.Title))
+  .ToListAsync(ct);
+
+// Unit of Work: track changes and commit in one transaction
+db.Candidates.Add(new Candidate { Email = "ada@example.com", Yoe = 10 });
+await db.SaveChangesAsync(ct);
+
+// db.Candidates.Where(c => c.YearsOfExp >= 5) // ❌ Caught at compile time
+```
+
 In the agent era, EF Core's code-first approach is a big bonus because it allows for build-time checks against the database schema (effective to degrees, of course).
 
 This allows agents to write analyzer and compile time checked code and perform verification *before* running expensive integration tests.
