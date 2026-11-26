@@ -131,6 +131,10 @@ export default defineConfig({
                 link: "/pages/intermediate/express-vs-minimal-api",
               },
               {
+                text: "ElysiaJS vs Minimal API",
+                link: "/pages/intermediate/elysia-vs-minimal-api",
+              },
+              {
                 text: "Nest.js vs Controller API",
                 link: "/pages/intermediate/nest-vs-controller-api",
               },
