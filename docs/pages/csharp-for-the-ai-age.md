@@ -66,6 +66,8 @@ Research shows that agents benefit from types because it provides them an early 
 >
 > By analyzing a curated, balanced corpus of 2,254 source files harvested from 881 open-source GitHub projects, the authors established that languages enforcing formal type disciplines, most notably ***Java, Go, and C#, consistently yield lower perplexity scores than flexible scripting environments such as Perl, Ruby, and Shell.***
 
+Especially when reading snippets of AI generated diffs, having explicit types makes it easier for the human reader to have the necessary context to understand the code (versus inferred, interpolated (`Pick`, `Omit`), inline, or anonymous types that are common with TypeScript).
+
 ::: tip 🔑 Key takeaway
 Explicit types help agents get early signals of incorrect code.  C# 15 union types, closed hierarchies, and switch expressions are powerful tools for agents.
 :::
