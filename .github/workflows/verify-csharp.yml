@@ -1,0 +1,28 @@
+name: Verify C#
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Build solution
+        run: dotnet build typescript-is-like-csharp.slnx
+      - name: Run file-based examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Running $file"
+            dotnet run "$file"
+          done < <(find src/csharp/fileapps -type f -name '*.cs' -print0)

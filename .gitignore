@@ -1,6 +1,7 @@
 dist/
 docs/.vitepress/dist/
 docs/.vitepress/cache/
+docs/.yarn/install-state.gz
 node_modules/
 
 ## Ignore Visual Studio temporary files, build results, and
@@ -487,3 +488,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Local agent instructions
+AGENTS.md

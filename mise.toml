@@ -1,0 +1,4 @@
+[tools]
+dotnet = "11"
+node = "24"
+yarn = "4.19.0"

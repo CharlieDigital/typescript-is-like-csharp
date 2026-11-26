@@ -1,14 +1,24 @@
 {
   "devDependencies": {
-    "vitepress": "^1.6.3"
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-llmstxt": "^0.5.4",
+    "vue": "^3.5.13"
   },
-  "packageManager": "yarn@1.22.19+sha1.4ba7fc5c6e704fce2066ecbfb0b0d8976fe62447",
+  "resolutions": {
+    "vite": "^5.4.21"
+  },
+  "dependenciesMeta": {
+    "esbuild@0.21.5": {
+      "built": true
+    }
+  },
+  "packageManager": "yarn@4.19.0",
   "scripts": {
     "docs:dev": "vitepress dev",
     "docs:build": "vitepress build",
     "docs:preview": "vitepress preview"
   },
   "dependencies": {
-    "vue3-touch-events": "^5.0.13"
+    "vue3-touch-events": "^5.0.15"
   }
 }
