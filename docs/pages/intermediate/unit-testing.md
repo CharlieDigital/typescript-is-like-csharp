@@ -64,6 +64,8 @@ For Node, we can set up scripts for different run modes for the test:
 }
 ```
 
+On the C# side, TUnit 1.x runs on [`Microsoft.Testing.Platform`](https://learn.microsoft.com/en-us/dotnet/core/testing/microsoft-testing-platform-intro), so with .NET 11 the test project is an executable you run directly with `dotnet run --project src/csharp/tunit-example` (or via `dotnet test` if you opt into the Microsoft.Testing.Platform runner in `global.json`).
+
 I find that testing tools on Node.js like Vitest to be quite nice in several ways:
 
 1. They generally provide great options for output and visualization to the console whereas C# tools generally expect output to some *other* system for display (e.g. CI).

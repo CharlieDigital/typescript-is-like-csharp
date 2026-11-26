@@ -2,7 +2,7 @@
 
 Both C# and TypeScript/JavaScript use **async/await** to handle asynchronous operations, providing a cleaner, more readable alternative to traditional callbacks or promises. In both languages, the `async` keyword marks a function as asynchronous, and the `await` keyword pauses the function’s execution until a `Promise` (in JavaScript/TypeScript) or a `Task` (in C#) is resolved. In JavaScript and TypeScript, `Promise` objects represent the eventual completion (or failure) of an asynchronous operation, while in C#, `Task` represents an ongoing operation that will complete in the future. This makes handling asynchronous operations in both languages straightforward, as both use these constructs to write asynchronous code in a synchronous-looking style.
 
-However, C# takes it a step further by supporting **multithreading** and **parallelism** in addition to simple asynchronous tasks. While JavaScript is single-threaded and typically runs asynchronous tasks in a non-blocking event loop, C# can leverage the **`ThreadPool`** and **`Parallel`** libraries to run multiple tasks in parallel, utilizing multiple CPU cores. This is particularly useful for CPU-bound tasks where true parallel execution is required, such as performing calculations or processing large datasets. In contrast, TypeScript and JavaScript’s asynchronous model (through `Promises`) is only suited for I/O-bound tasks, like handling HTTP requests or reading files, and does not inherently perform operations concurrently across multiple threads.
+However, C# takes it a step further by supporting **multithreading** and **parallelism** in addition to simple asynchronous tasks. While JavaScript is single-threaded and typically runs asynchronous tasks in a non-blocking event loop, C# can use the **`ThreadPool`** and **`Parallel`** libraries to run multiple tasks in parallel, utilizing multiple CPU cores. This is particularly useful for CPU-bound tasks where true parallel execution is required, such as performing calculations or processing large datasets. In contrast, TypeScript and JavaScript’s asynchronous model (through `Promises`) is only suited for I/O-bound tasks, like handling HTTP requests or reading files, and does not inherently perform operations concurrently across multiple threads.
 
 ## Basics
 
@@ -33,6 +33,10 @@ var results = await FetchProfilesAsync();
 
 ::: tip
 In C#, the `-Async` is conventional nomenclature; you do ***not*** have to use it.  You can name your method `FetchProfiles()` and it will work just as well.  Naming it `FetchProfilesAsync` is just the idiomatic way of naming it to indicate that it returns a `Task`.
+:::
+
+::: info Runtime Async in .NET 11
+[Runtime Async](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime#runtime-async) moves async state machine work into the runtime and gives us cleaner stack traces. Opt in with `<Features>runtime-async=on</Features>` in a project file, or `#:property Features=runtime-async=on` in a file-based app.
 :::
 
 ## Concurrency

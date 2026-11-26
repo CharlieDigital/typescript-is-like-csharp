@@ -154,4 +154,23 @@ file static class ContactExtensions {
 }
 ```
 
-Not we can add this member only in the scope of the file.
+Now we can add this member only in the scope of the file.
+
+### Extension Indexers
+
+C# 15 adds [extension indexers](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15#extension-indexers) to the `extension` block.  That means you can bolt `[]` access onto a type that never had it.
+
+```csharp{3}
+public static class SequenceExtensions {
+  extension(IEnumerable<int> sequence) {
+    public int this[int index] => sequence.ElementAt(index);
+  }
+}
+
+var doubled = new[] { 10, 20, 30 }.Select(n => n * 2);
+Console.WriteLine(doubled[1]); // 40
+```
+
+::: warning That `[]` looks cheaper than it is
+A general `IEnumerable<T>` has no random access, so `sequence[1]` walks the sequence from the start (O(n)), and a lazy query runs again on every call.  Use this on types that can index cheaply, or materialize with `.ToList()` before looping with an index.
+:::

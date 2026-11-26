@@ -154,6 +154,8 @@ Console.WriteLine(string.Join(", ", ours)); // "apple, banana, orange, grape"
 
 In C#, the `[.. enumerable]` is useful as shorthand when working with `Linq` as well (shorthand to materialize the list).
 
+See [collections](./collections.md#sets) for `with(...)` and spread in the same expression.
+
 ### Objects
 
 JS takes this a step further and allows _objects_ to be spread.

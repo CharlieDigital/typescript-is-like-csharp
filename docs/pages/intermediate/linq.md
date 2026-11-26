@@ -260,8 +260,61 @@ Console.WriteLine(totalYoe2);  // 8
   </template>
 </CodeSplitter>
 
+## Full Joins
+
+.NET 11 adds [`FullJoin`](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries#linq-join-improvements) to LINQ.  It returns the matches *plus* the rows that only exist on one side.
+
+Say we have one list of candidates and one list of people who were assigned an interview:
+
+<CodeSplitter>
+  <template #left>
+
+```ts
+let candidates = ["Ada", "Alan"];
+let assignees = ["Alan", "Didi"];
+
+// No built-in; collect the keys and look up both sides
+let names = new Set([...candidates, ...assignees]);
+
+let rows = [...names].map(name => [
+  candidates.find(c => c === name),
+  assignees.find(a => a === name)
+]);
+// [["Ada", undefined], ["Alan", "Alan"], [undefined, "Didi"]]
+```
+
+  </template>
+  <template #right>
+
+```csharp
+string[] candidates = ["Ada", "Alan"];
+string[] assignees = ["Alan", "Didi"];
+
+var rows = candidates.FullJoin(
+  assignees,
+  c => c,
+  a => a
+);
+
+foreach (var (candidate, assignee) in rows) {
+  Console.WriteLine($"{candidate} | {assignee}");
+}
+// "Ada | "        👈 Left only
+// "Alan | Alan"   👈 Matched
+// " | Didi"       👈 Right only
+```
+
+  </template>
+</CodeSplitter>
+
+The missing side comes back as `default` (so `null` for `string`).  Without a result selector, you get a tuple of both sides; pass one as the last argument to shape the row yourself.
+
+::: info In-memory and beyond
+`FullJoin` is available on `Enumerable`, `Queryable`, and `AsyncEnumerable`.  Whether your provider can translate it to SQL is a different question, so check before relying on it in an EF Core query.
+:::
+
 ## Read More
 
-C#'s `System.Linq` library offers a superset of functionality to JavaScript array operators.  [Check out the docs for more examples](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-9.0) including operators like `.Min()`/`.Max()`, `.Skip()`, `.Take()`, `.TakeWhile()`, and more!
+C#'s `System.Linq` library offers a superset of functionality to JavaScript array operators.  [Check out the docs for more examples](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.aggregate?view=net-11.0) including operators like `.Min()`/`.Max()`, `.Skip()`, `.Take()`, `.TakeWhile()`, and more!
 
 We'll also look at how LINQ gets used later in .NET's extremely powerful first party ORM [Entity Framework Core](databases-and-orms.md)

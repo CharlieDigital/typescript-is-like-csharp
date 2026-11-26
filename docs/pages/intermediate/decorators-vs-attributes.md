@@ -93,6 +93,8 @@ foreach (var moduleType in moduleTypes) {
   </template>
 </CodeSplitter>
 
+The C# side is also available as a runnable file-based app: [`attribute-module-discovery.cs`](https://github.com/CharlieDigital/typescript-is-like-csharp/blob/main/src/csharp/fileapps/advanced/reflection/attribute-module-discovery.cs).
+
 ::: tip Can you spot the difference?
 TC-39 decorators are *active* in that they are invoked at runtime whereas .NET attributes are *passive* meaning that on their own, they do nothing but provide metadata.  You must then write code that can process this metadata either at runtime (via reflection) or build time (via Roslyn source generators).
 

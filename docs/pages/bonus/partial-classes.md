@@ -95,21 +95,27 @@ You might rightly squint and see that these are pretty similar to [Extension Met
 
 ## Source Generation
 
-Here is an example from [Classes and Types](../basics/classes.md#type-unions) using the `OneOf` library with a source generator:
+The partial class you'll meet most often is the `partial` declaration that a source generator fills in.  System.Text.Json is a good example: you declare the class and the generator writes the serialization code for the types you list.
 
 ```csharp
-enum TrainType { Bullet, Normal }
+using System.Text.Json.Serialization;
 
-record Car(int numSeats);
-record Scooter(bool electric);
-record Train(TrainType type);
+record Car(int Seats);
+record Scooter(bool Electric);
 
-namespace Transit { // OneOf requires a namespace
-  // 👇 Partial class declaration where the source generator will create impl
-  [GenerateOneOf]
-  partial class TransitOption : OneOfBase<Car, Scooter, Train> { };
-}
+[JsonUnion(TypeClassifier = typeof(JsonUnionTypeStructuralClassifier))]
+union TransitOption(Car, Scooter);
+
+// 👇 Partial class declaration where the source generator will create impl
+[JsonSerializable(typeof(TransitOption))]
+partial class TransitContext : JsonSerializerContext;
 ```
+
+See [JSON Serialization](../advanced/json-serialization.md#unions) for the full round trip.
+
+::: info Before C# 15
+This used to be the job of the `OneOf` library, which used a `[GenerateOneOf]` partial class to produce a union type.  Native [unions](../basics/unions-and-closed-hierarchies.md) in C# 15 make that unnecessary, but the pattern (declare `partial`, let the generator fill it in) is the same.
+:::
 
 This open source project [dn7-source-generators](https://github.com/CharlieDigital/dn7-source-generators/) shows how we can use partial classes to "augment" the generated classes:
 

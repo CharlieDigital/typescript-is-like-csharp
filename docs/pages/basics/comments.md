@@ -97,6 +97,8 @@ Because C# comments are XML, they cannot contain `<`, `>`, `&`, and a few other 
 It is very tedious to type out the XML!  So get an extension for your IDE that does it automatically when you type `///`.
 :::
 
+See [OpenAPI bindings](../how-to/openapi-bindings.md) for XML comments in API documentation.
+
 ## Inheriting Docs
 
 C# provides really nice tooling that helps with comment and documentation reuse [via `<inheritdoc />` and `<include />`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags#reuse-documentation-text)

@@ -18,15 +18,17 @@ Check out the published docs ***and please leave feedback***!
 
 Fork and make a PR!  Most of this repo is simply markdown so it's easy to contribute.
 
-To run locally:
+To run locally (uses [`mise`](https://mise.jdx.dev/) to pin `.NET 11`, Node, and Yarn 4):
 
 ```shell
-# Install dependencies
-cd docs
-yarn
+# Install pinned toolchains (.NET 11 SDK, Node 24, Yarn 4)
+mise install
 
-# From the root
-yarn --cwd docs docs:dev
+# Install docs dependencies
+mise exec -- yarn --cwd docs install
+
+# Run the docs dev server from the root
+mise exec -- yarn --cwd docs docs:dev
 ```
 
 ## Code Examples
@@ -37,13 +39,17 @@ To test your code examples:
 
 1. Use [TypeScript Playground](https://www.typescriptlang.org/play/?#)
 2. For more comprehensive examples, create a sample project in `src/typescript`
-3. Use the `src/typescript/js-notebook.dib` for simple JavaScript examples
+3. Use `src/typescript/js-notebook.dib` for simple JavaScript examples
 
 ### C#
 
-1. Use the C# notebook in `src/csharp/csharp-notebook.dib`
-2. Create a single file app in `src/csharp/fileapps`
-3. Create a full project and add it to the top-level solution.
+1. Run or add a standalone `.NET 11` file-based app under `src/csharp/fileapps/` (mirrored to `docs/pages/` paths):
+   ```shell
+   dotnet run src/csharp/fileapps/getting-started/app.cs
+   ```
+2. Create a full project and add it to the top-level solution (`typescript-is-like-csharp.slnx`).
+
+> 💡 Microsoft deprecated Polyglot Notebooks / `.NET Interactive` in spring 2026, so the old `src/csharp/csharp-notebook.dib` has been migrated to standalone runnable file-based apps under `src/csharp/fileapps/`.
 
 ## Authoring Tips
 
@@ -62,7 +68,7 @@ To use the code splitter:
   </template>
   <template #right>
 
-   ```cs
+   ```csharp
    // C# code goes here
    ```
 

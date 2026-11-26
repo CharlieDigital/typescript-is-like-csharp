@@ -1,4 +1,5 @@
 import { defineConfig } from "vitepress";
+import llmstxtPlugin from "vitepress-plugin-llmstxt";
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -7,6 +8,13 @@ export default defineConfig({
     "A guide for backend devs. If you already know TypeScript, then learning C# is easy!  This guide walks you through the similarities (and differences) between TypeScript and C#",
   sitemap: {
     hostname: "https://typescript-is-like-csharp.chrlschn.dev",
+  },
+  vite: {
+    plugins: [
+      llmstxtPlugin({
+        hostname: "https://typescript-is-like-csharp.chrlschn.dev",
+      }),
+    ],
   },
   head: [
     ["link", { rel: "icon", href: "/csharp-logo-32.png" }],
@@ -82,6 +90,10 @@ export default defineConfig({
               { text: "Functions", link: "/pages/basics/functions" },
               { text: "Classes and Types", link: "/pages/basics/classes" },
               {
+                text: "Unions and Closed Hierarchies",
+                link: "/pages/basics/unions-and-closed-hierarchies",
+              },
+              {
                 text: "Destructuring and Spread",
                 link: "/pages/basics/destructuring-spread",
               },
@@ -146,8 +158,8 @@ export default defineConfig({
                 text: "JSON Serialization",
                 link: "/pages/advanced/json-serialization",
               },
-              { text: "🚧 Reflection", link: "/pages/advanced/reflection" },
-              { text: "🚧 Channels", link: "/pages/advanced/channels" },
+              { text: "Reflection", link: "/pages/advanced/reflection" },
+              { text: "Channels", link: "/pages/advanced/channels" },
               {
                 text: "🚧 Source Generation (Roslyn)",
                 link: "/pages/advanced/source-generation-roslyn",
@@ -175,7 +187,7 @@ export default defineConfig({
                 link: "/pages/how-to/code-formatting",
               },
               {
-                text: "🚧 Interface with the Backend?",
+                text: "Interface with the Backend?",
                 link: "/pages/how-to/openapi-bindings",
               },
               {

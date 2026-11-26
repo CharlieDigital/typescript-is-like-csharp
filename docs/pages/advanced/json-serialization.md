@@ -76,6 +76,12 @@ Console.WriteLine(car); // Car { MaxSeats = 6 }
   </template>
 </CodeSplitter>
 
+::: tip Running these as file-based apps?
+In .NET 11, [file-based apps](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps) default to `PublishAot=true`, and that turns off reflection-based `System.Text.Json`.  You'll get an `InvalidOperationException: Reflection-based serialization has been disabled` on the first `JsonSerializer.Serialize(...)`.
+
+Add `#:property PublishAot=false` at the top of the file, or use a source-generated `JsonSerializerContext` (see [Unions](#unions) below).  A regular `.csproj` project isn't affected.
+:::
+
 ## Constraining Serialization
 
 Here we can see that both `JSON.parse` and `JsonSerializer.Deserialize` have the same issue by default: it's happy to accept the SUV as a Car!
@@ -99,7 +105,7 @@ record Suv : Vehicle {
 ```
 
 ::: tip Manage this behavior globally
-The [`JsonSerializerOptions` class](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions?view=net-9.0#properties) allows managing this more globally to prevent having to apply the `JsonUnmappedMemberHandling` on every class.  Set the [`UnmappedMemberHandling`](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions.unmappedmemberhandling?view=net-9.0#system-text-json-jsonserializeroptions-unmappedmemberhandling) to `JsonUnmappedMemberHandling.Disallow`.
+The [`JsonSerializerOptions` class](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions?view=net-11.0#properties) allows managing this more globally to prevent having to apply the `JsonUnmappedMemberHandling` on every class.  Set the [`UnmappedMemberHandling`](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializeroptions.unmappedmemberhandling?view=net-11.0#system-text-json-jsonserializeroptions-unmappedmemberhandling) to `JsonUnmappedMemberHandling.Disallow`.
 :::
 
 This type of behavior can prevent issues when persisting to document-oriented databases, for example, by ensuring that mis-matches in the JSON structure to the class raise exceptions.
@@ -237,3 +243,68 @@ In JavaScript, you'll have to manually "eject" the field or write a transformer/
 :::tip
 We'll see in [Databases and ORMs](../intermediate/databases-and-orms.md) why declarative JSON field erasure is very useful.
 :::
+
+## Unions
+
+C# 15 [unions](../basics/unions-and-closed-hierarchies.md) have no `kind` tag, so `System.Text.Json` in .NET 11 [writes the active case directly](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/libraries#union-serialization).  Reading it back is the tricky part: how does the deserializer know which case it is looking at?
+
+Here, `JsonUnionTypeStructuralClassifier` looks at the shape of the JSON and picks the case whose properties match.  That works when each case has distinct properties (it won't be able to tell a `Car` from an `Suv` that adds one field).
+
+<CodeSplitter>
+  <template #left>
+
+```ts
+import { z } from "zod";
+
+// 👇 You write the schema by hand
+const Transit = z.union([
+  z.object({ electric: z.boolean() }),
+  z.object({ seats: z.number() }),
+  z.object({ type: z.enum(["bullet", "normal"]) })
+]);
+
+const transit = Transit.parse(JSON.parse('{"seats":8}'));
+// { seats: 8 }
+```
+
+  </template>
+  <template #right>
+
+```csharp
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+TransitOption transit = new Car(8);
+
+var json = JsonSerializer.Serialize(
+  transit,
+  TransitContext.Default.TransitOption
+);
+Console.WriteLine(json); // {"Seats":8}
+
+var back = JsonSerializer.Deserialize(
+  json,
+  TransitContext.Default.TransitOption
+);
+Console.WriteLine(back is Car { Seats: 8 }); // True
+
+[JsonConverter(typeof(JsonStringEnumConverter<TrainType>))]
+enum TrainType { Bullet, Normal }
+
+record Scooter(bool Electric);
+record Car(int Seats);
+record Train(TrainType Type);
+
+// 👇 Classify by the shape of the JSON
+[JsonUnion(TypeClassifier = typeof(JsonUnionTypeStructuralClassifier))]
+union TransitOption(Scooter, Car, Train);
+
+// 👇 Source generator fills in the rest; no reflection
+[JsonSerializable(typeof(TransitOption))]
+partial class TransitContext : JsonSerializerContext;
+```
+
+  </template>
+</CodeSplitter>
+
+The `partial class` is the source-generated `JsonSerializerContext` pattern, which is also why this example runs as a file-based app without turning off AOT.  Read more about [how partial classes and source generators fit together](../bonus/partial-classes.md#source-generation).

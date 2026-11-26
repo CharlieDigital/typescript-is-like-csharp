@@ -177,6 +177,8 @@ iphone.Call(1234567); // "Calling 1234567 from my Apple device"
 
 Like interfaces, abstract classes in both also define contracts, but abstract classes can provide base implementations.  A class can only extend or inherit from a single class (though JavaScript has workarounds).
 
+If you want an abstract base class with a *fixed* set of subclasses, C# 15 has `closed` hierarchies; see [Unions and Closed Hierarchies](./unions-and-closed-hierarchies.md#closed-hierarchies-closed).
+
 <CodeSplitter>
   <template #left>
 
@@ -438,74 +440,71 @@ In the section on reflection, we'll explore how we can use type metadata at runt
 
 ## Type Unions
 
-C# currently does not have native type unions ([though it's somewhere on the roadmap](https://github.com/dotnet/csharplang/blob/main/proposals/TypeUnions.md)).  Of course, TypeScript's superpower is its powerful type system at dev and build time (unfortunately, it means nothing at runtime).
-
-To get type unions, two packages can be used:
-
-- [OneOf](https://github.com/mcintyre321/OneOf)
-- [dunet](https://github.com/domn1995/dunet)
+TypeScript's superpower is its type system at dev and build time (unfortunately, it means nothing at runtime).  Since C# 15 (.NET 11), C# has [native type unions](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union) and the result ***still carries the type information*** at runtime.
 
 <CodeSplitter>
   <template #left>
 
 ```ts
+type TrainType = 'bullet' | 'normal'
+
+type Car = { kind: 'car', numSeats: number }
+type Scooter = { kind: 'scooter', electric: boolean }
+type Train = { kind: 'train', type: TrainType }
+
+type TransitOption = Car | Scooter | Train
+
 function chooseTransit(
   numPeople: number
 ) : TransitOption {
-  if (numPeople === 1) return { electric: false }
-  if (numPeople < 5) return { numSeats: 5 }
-  if (numPeople < 7) return { numSeats: 8 }
-  else return { type: 'bullet' }
+  if (numPeople === 1) return { kind: 'scooter', electric: false }
+  if (numPeople < 5) return { kind: 'car', numSeats: 5 }
+  if (numPeople < 7) return { kind: 'car', numSeats: 8 }
+  return { kind: 'train', type: 'bullet' }
 }
-
-type TrainType = 'bullet' | 'normal'
-
-type Car = { numSeats: number }
-type Scooter = { electric: boolean }
-type Train = { type: TrainType }
-
-type TransitOption = Car | Scooter | Train
 ```
 
   </template>
   <template #right>
 
 ```csharp
-Transit.TransitOption ChooseTransit(
+enum TrainType { Bullet, Normal }
+
+record Car(int NumSeats);
+record Scooter(bool Electric);
+record Train(TrainType Type);
+
+// 👇 Native union; no tags needed
+public union TransitOption(Car, Scooter, Train);
+
+TransitOption ChooseTransit(
   int numPeople
 ) {
-  if (numPeople == 1) return new Scooter(true);
+  if (numPeople == 1) return new Scooter(false);
   if (numPeople < 5) return new Car(5);
   if (numPeople < 7) return new Car(8);
   return new Train(TrainType.Bullet);
-}
-
-enum TrainType { Bullet, Normal }
-
-record Car(int numSeats);
-record Scooter(bool electric);
-record Train(TrainType type);
-
-namespace Transit { // OneOf requires a namespace
-  [GenerateOneOf]
-  partial class TransitOption : OneOfBase<Car, Scooter, Train> { };
 }
 ```
 
   </template>
 </CodeSplitter>
 
-A key difference is that the result of this function call at runtime ***still carries the type information*** in C#.  So we can use this information with switch expressions:
+Because the type survives at runtime, we can use it with switch expressions (and the compiler tells us if we forget a case):
 
 ```csharp
-var log = (object msg) => Console.WriteLine(msg);
+var message = ChooseTransit(5) switch {
+  Car car => $"Car with {car.NumSeats} seats",
+  Scooter scooter => $"Scooter is electric: {scooter.Electric}",
+  Train train => $"Train type: {train.Type}",
+  null => "Nothing selected"
+};
 
-ChooseTransit(5)
-  .Switch(
-    car => log($"Car with {car.numSeats} seats"),
-    scooter => log($"Scooter is electric: {scooter.electric}"),
-    train => log($"Train type: {train.type}")
-  );
-
-// "Car with 8 seats"
+Console.WriteLine(message); // "Car with 8 seats"
 ```
+
+Unions also come in generic flavors (`Option<T>`), play well with `null` and `default`, and have a sibling feature for cases that share a base type (`closed` hierarchies).  Check out [Unions and Closed Hierarchies](./unions-and-closed-hierarchies.md) for the deep dive.
+
+::: info Stuck on .NET 10 or earlier?
+Before C# 15, the way to get unions was a package: [OneOf](https://github.com/mcintyre321/OneOf) or [dunet](https://github.com/domn1995/dunet).  Both still work, but on .NET 11 I'd reach for the native `union`.
+:::

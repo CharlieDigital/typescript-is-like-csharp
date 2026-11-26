@@ -4,6 +4,10 @@ In C#, **records** are a special type of reference type introduced in C# 9.0, de
 
 Immutability in records is particularly useful in scenarios where **thread safety** and **predictability** are important. For example, records are ideal for representing values that should not change after creation, such as configuration settings, data returned from APIs, or event data in event-driven systems. Since records cannot be modified after creation, they avoid common pitfalls associated with mutable objects, like unintended side effects or bugs from shared state in multi-threaded environments. Immutability also makes code easier to reason about, as the data is guaranteed not to change unexpectedly, which is useful in functional programming styles, concurrency, and distributed systems where data consistency is crucial.
 
+::: tip Records in a closed hierarchy
+C# 15 lets you put `closed` on a record to make an exhaustive set of variants.  See [closed hierarchies](../basics/unions-and-closed-hierarchies.md#closed-hierarchies-closed).
+:::
+
 ## Basics
 
 > 👋🏼 Interested in contributing?

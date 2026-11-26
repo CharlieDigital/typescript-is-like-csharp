@@ -1,6 +1,6 @@
 # Conditionals
 
-Both C# and TypeScript/JavaScript support traditional conditional statements like `if-else` and `switch-case`, but C# offers additional features that enhance readability and expressiveness. In C#, `if-else` behaves similarly to JavaScript, evaluating boolean expressions to control flow. However, unlike JavaScript, C# enforces strict type checking—conditions must be explicitly `bool`, preventing common pitfalls like unintended truthy or falsy evaluations (`if ("0")` is `true` in JavaScript but invalid in C#).
+Both C# and TypeScript/JavaScript support traditional conditional statements like `if-else` and `switch-case`, but C# offers additional features that enhance readability and expressiveness. In C#, `if-else` behaves similarly to JavaScript, evaluating boolean expressions to control flow. However, unlike JavaScript, C# enforces strict type checking: conditions must be explicitly `bool`, preventing common pitfalls like unintended truthy or falsy evaluations (`if ("0")` is `true` in JavaScript but invalid in C#).
 
 C#’s `switch` is more powerful than JavaScript’s, thanks to **pattern matching** and **switch expressions**. Traditional `switch-case` works similarly in both languages. C#’s **pattern matching** allows matching on types, constants, and even properties, making conditionals more expressive (`case int n when n > 10:`). Additionally, **switch expressions** in C# provide a concise, functional-style alternative, returning values directly without requiring `break` statements. JavaScript lacks an equivalent, making C# conditionals more structured and safer against common errors like accidental fall-through.
 
@@ -210,4 +210,4 @@ var courseGrade = (87, 91, 98) switch {
 Console.WriteLine(courseGrade); // "A"
 ```
 
-Switch expressions have a lot of utility and can condense otherwise complex trees of conditional logic!  They are broken out into more detail in its own doc.  If you want to explore more, checkout [Tim Deschryver's excellent writeup on how powerful patterns and switch expressions are in C#](https://timdeschryver.dev/blog/pattern-matching-examples-in-csharp#tuple-patterns)
+Switch expressions have a lot of utility and can condense otherwise complex trees of conditional logic!  They are broken out into more detail in [Switch Expression](../bonus/switch-expression.md), and in C# 15 they pair with [Unions and Closed Hierarchies](./unions-and-closed-hierarchies.md) for compiler-checked exhaustiveness.  If you want to explore more, checkout [Tim Deschryver's excellent writeup on how powerful patterns and switch expressions are in C#](https://timdeschryver.dev/blog/pattern-matching-examples-in-csharp#tuple-patterns)

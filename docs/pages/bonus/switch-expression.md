@@ -43,10 +43,11 @@ let vehicle = vehicles[request.vehicle]
 ```csharp
 enum VehicleOption { Car, Suv, Minivan }
 
-abstract class Vehicle();
-class Car : Vehicle { }
-class Suv : Vehicle { }
-class Minivan : Vehicle { }
+// 👇 C# 15 `closed`: these are the only subclasses
+closed class Vehicle { }
+sealed class Car : Vehicle { }
+sealed class Suv : Vehicle { }
+sealed class Minivan : Vehicle { }
 
 var request = new {
   Vehicle = VehicleOption.Suv,
@@ -102,8 +103,8 @@ switch(vehicle.constructor.name) {
 var label = vehicle switch {
   Car => "Your car is arriving soon...",
   Suv => "Your SUV is arriving soon...",
-  Minivan => "Your minivan is arriving soon...",
-  _ => "Uh oh! We can't find your vehicle"
+  Minivan => "Your minivan is arriving soon..."
+  // 👆 No `_` arm needed; `Vehicle` is `closed` so the compiler knows all three
 }; // "Your SUV is arriving soon..."
 
 // Using numeric patterns matching on a Tuple
@@ -116,3 +117,5 @@ Vehicle vehicle3 = (Passengers: 5, Luggage: 6) switch {
 
   </template>
 </CodeSplitter>
+
+Notice the two different fallbacks.  The `_` arm stays on the `enum` switch earlier because a C# enum can hold any number (`(VehicleOption)42` is legal).  The type switch drops it because `Vehicle` is `closed` and every subclass is `sealed`.  Read more about [closed hierarchies and unions](../basics/unions-and-closed-hierarchies.md).

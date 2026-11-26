@@ -126,6 +126,8 @@ In .NET, there's no need to match your namespace to your directory structure, bu
 With JS, you may commonly end up with an `index.ts` that's just filled with exports for a given directory.
 :::
 
+For [file-based apps](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps), `#:include helper.cs` includes another source file; `using` brings a namespace into scope.
+
 ## Ergonomics
 
 The ergonomics of using namespaces in C# is probably better than using file paths as module scopes.  In JS and TS, it is common to see code like this from the [Cal.com repo](https://github.com/calcom/cal.com/blob/main/apps/api/v2/src/modules/organizations/attributes/options/organizations-attributes-options.controller.ts):

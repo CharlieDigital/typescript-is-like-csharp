@@ -216,7 +216,7 @@ In both cases, we see **constructor injection** where the dependent service is a
 
 ### Registering Services
 
-In Nest.js, [services are registered via modules](https://docs.nestjs.com/modules#dependency-injection) into the DI container while in .NET, this is done [via `IServiceCollection`](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-9.0).
+In Nest.js, [services are registered via modules](https://docs.nestjs.com/modules#dependency-injection) into the DI container while in .NET, this is done [via `IServiceCollection`](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-11.0).
 
 There are multiple patterns of organizing service registration with the DI container in .NET (more advanced approaches can use reflection to dynamically register modules).  Here, we'll look at the basic approach and simple and common pattern for organizing service registration using extension methods.
 
@@ -309,11 +309,11 @@ Both Nest.js and .NET support middleware that serve a variety of purposes.  This
 
 |Purpose|Nest.js|.NET Web API|
 |--|--|--|
-|**Overview**|Nest.js has [middleware](https://docs.nestjs.com/middleware), [exception filters](https://docs.nestjs.com/exception-filters), [pipes](https://docs.nestjs.com/pipes), [guards](https://docs.nestjs.com/guards), and [interceptors](https://docs.nestjs.com/interceptors).|.NET has [middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-9.0) and [filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-9.0) (filters are really just specialized middleware)|
-|**Exception filters**|[Nest.js exception filters](https://docs.nestjs.com/exception-filters)|[.NET exception filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-9.0#exception-filters)|
-|**Pipes**|[Nest.js pipes](https://docs.nestjs.com/pipes)|[.NET action filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-9.0#action-filters)|
-|**Guards**|[Nest.js guards](https://docs.nestjs.com/guards)|[.NET authorization filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-9.0#authorization-filters)|
-|**Interceptors**|[Nest.js interceptors](https://docs.nestjs.com/interceptors)|[.NET endpoint filters](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/min-api-filters?view=aspnetcore-9.0)|
+|**Overview**|Nest.js has [middleware](https://docs.nestjs.com/middleware), [exception filters](https://docs.nestjs.com/exception-filters), [pipes](https://docs.nestjs.com/pipes), [guards](https://docs.nestjs.com/guards), and [interceptors](https://docs.nestjs.com/interceptors).|.NET has [middleware](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-11.0) and [filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-11.0) (filters are really just specialized middleware)|
+|**Exception filters**|[Nest.js exception filters](https://docs.nestjs.com/exception-filters)|[.NET exception filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-11.0#exception-filters)|
+|**Pipes**|[Nest.js pipes](https://docs.nestjs.com/pipes)|[.NET action filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-11.0#action-filters)|
+|**Guards**|[Nest.js guards](https://docs.nestjs.com/guards)|[.NET authorization filters](https://learn.microsoft.com/en-us/aspnet/core/mvc/controllers/filters?view=aspnetcore-11.0#authorization-filters)|
+|**Interceptors**|[Nest.js interceptors](https://docs.nestjs.com/interceptors)|[.NET endpoint filters](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/min-api-filters?view=aspnetcore-11.0)|
 
 ## Other Framework Features
 
@@ -321,10 +321,10 @@ Unlike Express.js, Nest.js is a fully featured framework that feels pretty simil
 
 |Feature|Nest.js|.NET Web API|
 |--|--|--|
-|**Parameter mapping**|[Nest.js query parameters](https://docs.nestjs.com/controllers#query-parameters)|[.NET explicit parameter binding](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/parameter-binding?view=aspnetcore-9.0#explicit-parameter-binding)|
-|**Payload binding**|[Nest.js payload binding](https://docs.nestjs.com/controllers#request-payloads) (`@Body` maps to .NET's `FromBody` attribute which is implicit on `POST`)|[.NET payload binding](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/parameter-binding?view=aspnetcore-9.0) (see the first example; this is the default behavior with `POST`)|
-|**Route constraints**|[Nest.js validators](https://docs.nestjs.com/techniques/validation).  By default, Nest.js will allow a route with a parameter like `increment(@Param("count") count: number)` to accept a string without complaint.  Manual validation is required to ensure the types match.  In this codebase, try `http://localhost:3001/increment/asdf` and it will still work without a validator.|[.NET route constraints](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-9.0#route-constraints) are built in, but even by default, passing a `string` to a route that expects an `int` parameter will fail with an error  In our .NET controller API, you can test this route: `http://localhost:5068/app/increment/asdf` and see that this will generate a type mismatch error.|
-|**OpenAPI**|[Nest.js setup for OpenAPI](https://docs.nestjs.com/openapi/introduction).  [Note that it requires using JavaScript `class` as well as annotations](https://docs.nestjs.com/openapi/types-and-parameters).  It is possible to then extract types from this using specialized [mapped types](https://docs.nestjs.com/openapi/mapped-types).|[.NET OpenAPI features](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-9.0) (note that these are enabled by default (see our code example above where we removed it); in general, .NET web API features can be turned on progressively)|
+|**Parameter mapping**|[Nest.js query parameters](https://docs.nestjs.com/controllers#query-parameters)|[.NET explicit parameter binding](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/parameter-binding?view=aspnetcore-11.0#explicit-parameter-binding)|
+|**Payload binding**|[Nest.js payload binding](https://docs.nestjs.com/controllers#request-payloads) (`@Body` maps to .NET's `FromBody` attribute which is implicit on `POST`)|[.NET payload binding](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis/parameter-binding?view=aspnetcore-11.0) (see the first example; this is the default behavior with `POST`)|
+|**Route constraints**|[Nest.js validators](https://docs.nestjs.com/techniques/validation).  By default, Nest.js will allow a route with a parameter like `increment(@Param("count") count: number)` to accept a string without complaint.  Manual validation is required to ensure the types match.  In this codebase, try `http://localhost:3001/increment/asdf` and it will still work without a validator.|[.NET route constraints](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/routing?view=aspnetcore-11.0#route-constraints) are built in, but even by default, passing a `string` to a route that expects an `int` parameter will fail with an error  In our .NET controller API, you can test this route: `http://localhost:5068/app/increment/asdf` and see that this will generate a type mismatch error.|
+|**OpenAPI**|[Nest.js setup for OpenAPI](https://docs.nestjs.com/openapi/introduction).  [Note that it requires using JavaScript `class` as well as annotations](https://docs.nestjs.com/openapi/types-and-parameters).  It is possible to then extract types from this using specialized [mapped types](https://docs.nestjs.com/openapi/mapped-types).|[.NET OpenAPI features](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/overview?view=aspnetcore-11.0) (note that these are enabled by default (see our code example above where we removed it); in general, .NET web API features can be turned on progressively)|
 
 Here, C#'s static type system really shines because the type bindings can be largely resolved automatically with no special decoration required for the most part; there's no need to decorate classes for OpenAPI bindings except where special behavior is desired.
 
@@ -416,7 +416,7 @@ CMD ["node", "dist/index.js"]
 
 ```shell
 # Build layer
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /app
 
 # Our project layer so we only update on new deps
@@ -432,7 +432,7 @@ COPY ./Program.cs ./Program.cs
 RUN dotnet publish ./webapi-controllers.csproj -o /app/published-app --configuration Release
 
 # Runtime layer
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/published-app /app
 

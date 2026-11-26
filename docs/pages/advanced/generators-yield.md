@@ -88,6 +88,8 @@ Generators are very useful when working with multiple streams or even multiple s
 In C#, it pairs nicely with `System.Threading.Channels` to simplify combining multiple async streams concurrently *and in parallel*.
 :::
 
+An `IAsyncEnumerable<T>` can also be streamed out as JSON Lines: [`JsonSerializer.SerializeAsyncEnumerable`](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonserializer.serializeasyncenumerable?view=net-11.0) takes a `topLevelValues: true` flag that writes each item as its own top-level JSON value (one per line) instead of one big array.  More on `System.Text.Json` in [JSON Serialization](./json-serialization.md).
+
 ## More Reading
 
 - [JS generators](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Generator)

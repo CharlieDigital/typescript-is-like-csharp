@@ -96,6 +96,12 @@ var ram = friends[1]; // "Ram"
 
 In C#, a `List<T>` is a collection that can grow as new elements are added.
 
+C# 15 [collection expression arguments](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15#collection-expression-arguments) let us pass constructor arguments before the elements:
+
+```csharp
+List<int> numbers = [with(capacity: 8), 10, 20];
+```
+
 ## Stacks
 
 <CodeSplitter>
@@ -203,7 +209,7 @@ foreach (var entry in nameToAge.Values) {
   </template>
 </CodeSplitter>
 
-Here, the [`OrderedDictionary`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.specialized.ordereddictionary?view=net-9.0) type preserves the order of insertion like TypeScript `Map`.
+Here, the [`OrderedDictionary`](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ordereddictionary-2?view=net-11.0) type preserves the order of insertion like TypeScript `Map`.
 
 Alternatively, if the order of insertion doesn't matter:
 
@@ -239,7 +245,7 @@ nameToAge.Add("Didi", 55);
 
 // Enumerate
 foreach (var entry in nameToAge.Values) {
-  Cosole.WriteLine(entry); // Unordered
+  Console.WriteLine(entry); // Unordered
 }
 ```
 
@@ -271,7 +277,7 @@ uniqueIds.Add(5);
 uniqueIds.Add(1);
 uniqueIds.Add(5);
 
-for (var id in uniqueIds) {
+foreach (var id in uniqueIds) {
   Console.WriteLine(id); // 5, 1
 }
 ```
@@ -279,12 +285,20 @@ for (var id in uniqueIds) {
   </template>
 </CodeSplitter>
 
+We can also pass a comparer and spread an existing collection:
+
+```csharp
+string[] inputs = ["Ada", "ada"];
+HashSet<string> names = [with(StringComparer.OrdinalIgnoreCase), .. inputs];
+Console.WriteLine(names.Count); // 1
+```
+
 ## Advanced
 
 This section introduced some of the congruent collection types, but there are several other interesting collection types in the .NET standard libraries that have useful semantics such as:
 
-- [readonly](https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.readonlycollection-1?view=net-9.0) (a readonly wrapper around an underlying list),
-- [immutability](https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablelist-1?view=net-9.0) (creates a new copy of the list when the list is modified),
+- [readonly](https://learn.microsoft.com/en-us/dotnet/api/system.collections.objectmodel.readonlycollection-1?view=net-11.0) (a readonly wrapper around an underlying list),
+- [immutability](https://learn.microsoft.com/en-us/dotnet/api/system.collections.immutable.immutablelist-1?view=net-11.0) (creates a new copy of the list when the list is modified),
 - [concurrent read/write](https://learn.microsoft.com/en-us/dotnet/standard/collections/thread-safe/) (used in multi-threaded scenarios for thread-safe access),
 - [memory-mapped/inlined collections for speed](https://learn.microsoft.com/en-us/archive/msdn-magazine/2018/january/csharp-all-about-span-exploring-a-new-net-mainstay) (managed access to contiguous regions of memory)
 

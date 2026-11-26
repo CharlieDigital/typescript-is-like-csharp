@@ -45,6 +45,10 @@ var handle = email!.Split("@")[0];
   </template>
 </CodeSplitter>
 
+::: info Unions and null
+A union's `default` value has null contents, even when none of its cases is nullable. For a nullable case, the compiler reports `CS8655` if a switch omits `null`; an explicit `null` arm also handles `default` while keeping case exhaustiveness checks. See [unions and closed hierarchies](./unions-and-closed-hierarchies.md).
+:::
+
 ## Null Coalescing
 
 <CodeSplitter>

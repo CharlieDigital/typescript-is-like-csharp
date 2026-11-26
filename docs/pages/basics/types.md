@@ -14,3 +14,4 @@ A quick overview of the built-in types (see the docs for more details):
 
 - [C# built-in types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types)
 - [JavaScript built-in types](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Data_structures)
+- [Unions and closed hierarchies](./unions-and-closed-hierarchies.md) (new in C# 15)

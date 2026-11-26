@@ -98,3 +98,5 @@ fixer.Fix(pixel); // "Rebooting the device..."
 
   </template>
 </CodeSplitter>
+
+Generics also pair cleanly with C# 15 unions (like `Option<T>`); see [Unions and Closed Hierarchies](./unions-and-closed-hierarchies.md#generic-unions).

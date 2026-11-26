@@ -86,7 +86,7 @@ Console.WriteLine(candidateName); // "Alan"
   </template>
 </CodeSplitter>
 
-Note that we can still destructure the tuple just like before and rename the indices.
+Note that we can still destructure the tuple just like before and rename the indices.  LINQ's .NET 11 [`FullJoin`](./linq.md#full-joins) hands back tuples that you can deconstruct this way.
 
 We can label the TypeScript tuple, but we cannot access it with a named accessor like we can with C#.
 

@@ -189,8 +189,87 @@ app.Run();
 </CodeSplitter>
 
 ::: tip Progressively enable HTTP application server features as needed
-From here, it is easy to extend .NET's minimal API to include request filtering, CORS, authentication and authorization, and much, much more just by progressively turning features on and off (no need to add 3rd party packages for core functionality).  Check out [**the official quick reference**](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-9.0) for how to work with minimal APIs if you prefer this style!
+From here, it is easy to extend .NET's minimal API to include request filtering, CORS, authentication and authorization, and much, much more just by progressively turning features on and off (no need to add 3rd party packages for core functionality).  Check out [**the official quick reference**](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-11.0) for how to work with minimal APIs if you prefer this style!
 :::
+
+## Validating Requests
+
+In Express, request validation usually means picking a library (Zod, Joi) and calling it in every handler or a middleware.  In a minimal API, you turn it on once with `AddValidation()` and annotate the request type:
+
+<CodeSplitter>
+  <template #left>
+
+```ts
+import { z } from "zod";
+
+const Candidate = z.object({
+  email: z.string().email(),
+  yoe: z.number().min(0).max(50)
+});
+
+app.post("/candidates", async (req, res) => {
+  const result = Candidate.safeParse(req.body);
+
+  if (!result.success) {
+    return res.status(400).json(result.error);
+  }
+
+  res.status(201).json(result.data);
+});
+```
+
+  </template>
+  <template #right>
+
+```csharp
+using System.ComponentModel.DataAnnotations;
+
+// 👇 Once, at startup
+builder.Services.AddValidation();
+
+// Invalid requests get a 400 before the handler runs
+app.MapPost("/candidates", (Candidate candidate) =>
+  TypedResults.Created($"/candidates/{candidate.Email}", candidate)
+);
+
+record Candidate(
+  [property: EmailAddress] string Email,
+  [property: Range(0, 50)] int YoE
+);
+```
+
+  </template>
+</CodeSplitter>
+
+.NET 11 adds [async validation for minimal APIs](https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0#async-validation-for-minimal-apis).  Derive from `AsyncValidationAttribute` when a rule has to hit a database or another service (the classic "is this email already taken?"):
+
+```csharp{3,6}
+record Candidate(
+  [property: Range(0, 50)] int YoE,
+  [property: UniqueEmail] string Email
+);
+
+class UniqueEmailAttribute : AsyncValidationAttribute {
+  protected override async Task<ValidationResult?> IsValidAsync(
+    object? value,
+    ValidationContext validationContext,
+    CancellationToken cancellationToken
+  ) {
+    await Task.Delay(10, cancellationToken); // Stand-in for a database call
+    return value is "ada@example.com"
+      ? new ValidationResult("Email is already taken.")
+      : ValidationResult.Success;
+  }
+
+  // Required by the base class; `AddValidation()` takes the async path
+  protected override ValidationResult? IsValid(
+    object? value,
+    ValidationContext validationContext
+  ) => throw new NotSupportedException("Use IsValidAsync");
+}
+```
+
+A request with `ada@example.com` comes back as a `400` with `{"errors":{"Email":["Email is already taken."]}}`.
 
 ## Performance
 
@@ -268,7 +347,7 @@ CMD ["node", "dist/index.js"]
 
 ```shell
 # Build layer
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /app
 
 # Our project layer so we only update on new deps
@@ -284,7 +363,7 @@ COPY ./Program.cs ./Program.cs
 RUN dotnet publish ./webapi-minimal.csproj -o /app/published-app --configuration Release
 
 # Runtime layer
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/published-app /app
 

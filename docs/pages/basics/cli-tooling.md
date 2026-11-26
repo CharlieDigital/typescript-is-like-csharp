@@ -33,6 +33,10 @@ dotnet new console
   </template>
 </CodeSplitter>
 
+## File-Based Apps
+
+Run a [file-based app](https://learn.microsoft.com/en-us/dotnet/core/sdk/file-based-apps) with `dotnet run app.cs`. Add a package with a `#:package` directive in the file, and pass an environment variable with `dotnet run app.cs -e KEY=VALUE` using the [.NET 11 SDK](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/sdk).
+
 ## Building a Project
 
 <CodeSplitter>
@@ -115,10 +119,10 @@ npm install --save-dev some-package
 # .NET
 
 # Local package
-dotnet add reference ../other-project/my-other-project.csproj
+dotnet reference add ../other-project/my-other-project.csproj
 
 # Remote package
-dotnet add package SomeRemotePackage
+dotnet package add SomeRemotePackage
 ```
 
   </template>
@@ -127,5 +131,5 @@ dotnet add package SomeRemotePackage
 Generally, workspace management for local package references requires configuration based on the package manager selected
 
 - [Yarn](https://yarnpkg.com/features/workspaces),
-- [NPM](https://docs.npmjs.com/cli/v7/using-npm/workspaces),
+- [NPM](https://docs.npmjs.com/cli/v11/using-npm/workspaces/),
 - [pnpm](https://pnpm.io/workspaces)

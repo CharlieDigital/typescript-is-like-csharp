@@ -42,6 +42,13 @@ dotnet csharpier .  # Manually run
   </template>
 </CodeSplitter>
 
+For C# file-based apps (a single `app.cs` with no `.csproj`), point `dotnet format` at the file:
+
+```shell
+dotnet format app.cs                    # Format in place
+dotnet format app.cs --verify-no-changes # Exit non-zero if it would change (CI)
+```
+
 ## Configure Auto Formatting
 
 <CodeSplitter>

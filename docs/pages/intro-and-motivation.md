@@ -2,7 +2,7 @@
 
 Many folks haven't followed the evolution of C# over the years after encountering it in the past when it was bound to the Windows-only ***.NET Framework*** (dark days...) and have strong, lingering misperceptions about C# and .NET today.
 
-Over the years, .NET and C# have evolved heavily (as has Microsoft) and now ***"modern .NET"*** -- e.g. ***.NET 10*** -- is open source, builds and deploys cross-platform with ease, and the development experience is well-supported whether you're on Windows, Mac, or Linux.
+Over the years, .NET and C# have evolved heavily (as has Microsoft) and now ***"modern .NET"*** -- e.g. ***.NET 11*** -- is open source, builds and deploys cross-platform with ease, and the development experience is well-supported whether you're on Windows, Mac, or Linux.
 
 During that time, the language design of both C# and TypeScript (JavaScript as well) have *converged* more than other languages.  The two languages are now remarkably similar in their core syntax such that developers that know one can typically pick up the other fairly easily.
 
@@ -211,7 +211,7 @@ If we look at the lifecycle of a codebase from dev-to-build-to-runtime, the prob
 |Lifecycle|TypeScript|C#|
 |--|--|--|
 |**Dev**|Types present and help developers determine correctness|Ditto!|
-|**Build**|Types inspected across the codebase to ensure correctness of the application as the codebase is transformed into JavaScript which is what is actually shipped out.|C# is compiled into an [intermediate language (IL)](https://learn.microsoft.com/en-us/dotnet/standard/managed-code#intermediate-language--execution) or native binary (via [ahead of time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet8)) that runs on the .NET runtime.|
+|**Build**|Types inspected across the codebase to ensure correctness of the application as the codebase is transformed into JavaScript which is what is actually shipped out.|C# is compiled into an [intermediate language (IL)](https://learn.microsoft.com/en-us/dotnet/standard/managed-code#intermediate-language--execution) or native binary (via [ahead of time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)) that runs on the .NET runtime.|
 |**Runtime**|*Types no longer present* 😱 to enforce correctness of data so another mechanism is needed (schema validation) to ensure correctness and guard against invalid data from sneaking in. [Zod](https://zod.dev), [Valibot](https://valibot.dev), or other schema validators are necessary.|Type metadata still present and enforced at runtime 💪!  Runtime errors happen when there's a type mismatch at a boundary (typically serialization).  The difference is that this is "free" as a JSON payload is transformed into managed C# objects.|
 
 ::: info Should you use C# for web front-ends?
@@ -235,8 +235,12 @@ In reality, C# is possibly the most natural choice for teams that are already ad
 One of the reasons .NET and C# get the side eye is that many developers, engineering managers, and CTOs may have come across C# and .***NET Framework*** at some point in their career, but haven't looked at it since Microsoft pivoted to the open source ***.NET Core*** initiative (that yielded the open source, numbered .NET versions).  Today's .NET is very different from *.NET Framework* of the 2000's.  Let's start with a simple distinction:
 
 - `.NET Framework` - Win32 bindings, legacy, and primarily maintained and supported for legacy enterprise use cases.  You'll see this as `.NET Framework 4.8.x`
-- `.NET 6`, `.NET 7`, `.NET 8`, `.NET 9`, `.NET 10`, etc - Modern, cross-platform .NET that runs on Linux, macOS, and Windows with x64 or Arm64 targets.
+- `.NET 6`, `.NET 7`, `.NET 8`, `.NET 9`, `.NET 10`, `.NET 11`, etc - Modern, cross-platform .NET that runs on Linux, macOS, and Windows with x64 or Arm64 targets.
 - `.NET Core`, `.NET Standard` - Designator of the bifurcation point between legacy and modern (long legacy of terrible nomenclature from Microsoft...)
+
+::: info Support periods
+[.NET 11](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/overview) is a Standard Term Support (STS) release.  .NET 10 is a Long Term Support (LTS) release, so check your team's upgrade schedule when choosing a target.
+:::
 
 ::: info What's in a name?
 I often wonder if Microsoft would have been better off just calling it `dot` instead when they made the transition from .NET Framework...
@@ -453,7 +457,7 @@ But .NET has a few interesting tricks up its sleeve when it comes to types such 
 - Named tuples
 - Anonymous types
 - Type extensions
-- Union types (via 3rd party extensions [for now...](https://github.com/dotnet/csharplang/blob/main/proposals/TypeUnions.md))
+- [Union types and closed hierarchies](./basics/unions-and-closed-hierarchies.md) (available in [C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15))
 
 Read more in the section on [classes and types](./basics/classes.md)
 
@@ -463,7 +467,7 @@ Read more in the section on [classes and types](./basics/classes.md)
 - Because it's JIT, it compiles to larger binaries than Go
 - It also means it starts up slower than JavaScript
 
-But for all of that, .NET still performs extremely well across the board in a variety of applications and with [ahead-of-time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet8), it is possible to achieve relatively fast startup times.
+But for all of that, .NET still performs extremely well across the board in a variety of applications and with [ahead-of-time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/), it is possible to achieve relatively fast startup times.
 
 ![TechEmpower Round 22 official results](../assets/techempower.png)
 
@@ -509,6 +513,8 @@ C# and .NET are constantly evolving and the language consistently improves DX wi
 
 Check out some of the latest releases:
 
+- [C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15)
+- [C# 14](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14)
 - [C# 13](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-13)
 - [C# 12](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-12)
 - [C# 11](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-11)
@@ -528,7 +534,7 @@ This is not the case; in fact C# works great from VS Code!  It's completely free
 
 ### Myth: .NET is Windows Only
 
-This was true of .NET Framework which had bindings to the Win32 dlls.  Since .NET Core, Microsoft has been making .NET truly cross platform and any of the "numbered versions" like .NET 6, 7, 8, 9, 10 can all run on Linux, macOS, and Windows.
+This was true of .NET Framework which had bindings to the Win32 dlls.  Since .NET Core, Microsoft has been making .NET truly cross platform and any of the "numbered versions" like .NET 6, 7, 8, 9, 10, 11 can all run on Linux, macOS, and Windows.
 
 In fact, at one startup, we developed .NET on M1 MacBook Pros, built our containers in GitHub Actions, and deployed those in AWS on Arm64 `t4g` instances.
 
@@ -536,7 +542,7 @@ In fact, at one startup, we developed .NET on M1 MacBook Pros, built our contain
 
 ### Myth: .NET is a Legacy Platform
 
-This is true of ***.NET Framework***, but the numbered .NET versions (.NET 6, 7, 8, 9, 10) are modern and the underlying platform evolves extremely fast and is perhaps more akin to Kotlin in that sense.
+This is true of ***.NET Framework***, but the numbered .NET versions (.NET 6, 7, 8, 9, 10, 11) are modern and the underlying platform evolves extremely fast and is perhaps more akin to Kotlin in that sense.
 
 ### Myth: .NET is Hard to Learn
 

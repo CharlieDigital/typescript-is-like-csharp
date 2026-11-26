@@ -105,3 +105,5 @@ string[] y = [..x];
 
   </template>
 </CodeSplitter>
+
+In C# 15, collection expressions can also take constructor arguments with `with(...)`; see [Collections](./collections.md#lists) for examples.

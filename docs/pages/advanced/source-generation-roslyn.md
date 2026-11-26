@@ -13,3 +13,5 @@ In this example below, we use Roslyn to generate a `ProductRepository` automatic
 ## Basics
 
 > 👋🏼 Interested in contributing?
+
+In the meantime, `System.Text.Json` ships a source generator you can try today: see the [union `JsonSerializerContext`](./json-serialization.md#unions) example.
