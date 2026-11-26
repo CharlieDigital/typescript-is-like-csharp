@@ -118,6 +118,8 @@ partial class CandidateLog {
 }
 ```
 
+Generators were traditionally a relatively *niche* technique used mostly by more advanced teams, but AI makes them a broadly accessible tool for teams to write low-boilerplate, high-performance code (reflection free!).
+
 ::: tip 🔑 Key takeaway
 Source generators are beneficial for agents because they remove boilerplate and thus reduce both tokens-in as well as expensive tokens-out!
 :::
