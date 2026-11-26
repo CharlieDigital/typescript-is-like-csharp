@@ -72,6 +72,16 @@ Especially when reading snippets of AI generated diffs, having explicit types ma
 Explicit types help agents get early signals of incorrect code.  C# 15 union types, closed hierarchies, and switch expressions are powerful tools for agents.
 :::
 
+### Entity Framework Core (EF Core) is Even More Powerful
+
+EF Core has always been one of the biggest draws of .NET for building business applications heavy in CRUD (see [Databases and ORMs](./intermediate/databases-and-orms.md)).
+
+It models the Unit of Work pattern, provides typed runtime queries, performs nearly as well as hand-rolled SQL, and is still flexible enough to be used with raw SQL when needed.
+
+In the agent era, EF Core's code-first approach is a big bonus because it allows for build-time checks against the database schema (effective to degrees, of course).
+
+This allows agents to write analyzer and compile time checked code and perform verification *before* running expensive integration tests.
+
 ### Verification via Roslyn Analyzers
 
 C# is also a bit unique in that [its compiler (Roslyn) itself is written in C#](https://github.com/dotnet/roslyn)!
