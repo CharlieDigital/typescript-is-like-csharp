@@ -16,21 +16,29 @@ Many of the code examples in this guide are actually in [the GitHub repo](https:
 This guide was inspired by the [Kotlin is Like C#](https://ttu.github.io/kotlin-is-like-csharp/) guide I came across while learning Kotlin.  I liked the format and decided to take it to the next level!
 :::
 
+::: info 🤔 Should I pick C# in the AI age?
+In an age when agents can generate code in any programming language, should you still consider C#?  Why not Rust when seemingly everyone is rewriting everything in Rust?
+
+I think .NET still has very, very good tooling and performance is pretty competitive, especially for backend web APIs (HTTP and gRPC).  Additionally, in the AI age, exploits come faster than ever now and having an org like Microsoft patching .NET is a bonus.
+
+See [C# for the AI Age](csharp-for-the-ai-age.md)
+:::
+
 ## Are They *Really* Similar?
 
 Before you ready your pitchforks, check out some of the similarities between TypeScript and C#:
 
-|Feature|TypeScript|C#|Notes|
-|--|:--:|:--:|--|
-|**Designed by Anders Hejlsberg at Microsoft?**|✅|✅|What a legend!|
-|**`async/await` concurrency?**|✅|✅|Same model of concurrency with `Promise` and `Task` (though C# is also parallel)|
-|**`try-catch-finally` error handling?**|✅|✅|Same model of error handling with `Error` and `Exception`|
-|**`class` and `interface` inheritance?**|✅|✅|Same model of single-`class` inheritance and implementing multiple interfaces|
-|**Mix of OOP and functional paradigms?**|✅|✅|Same mix of object-oriented and functional paradigms; not strictly in either camp|
-|**Functions as first class objects?**|✅|✅|Same approach to functions as first-class objects|
-|**Lambda expressions and closures?**|✅|✅|Same exact syntax for lambda expressions and closures|
-|**Generics?**|✅|✅|Same use of generics for classes, interfaces, functions, and variables|
-|**Tuples? Anonymous types?**|✅|✅|Both have flexible ways of representing objects as shapes|
+| Feature                                        | TypeScript |  C#   | Notes                                                                             |
+| ---------------------------------------------- | :--------: | :---: | --------------------------------------------------------------------------------- |
+| **Designed by Anders Hejlsberg at Microsoft?** |     ✅      |   ✅   | What a legend!                                                                    |
+| **`async/await` concurrency?**                 |     ✅      |   ✅   | Same model of concurrency with `Promise` and `Task` (though C# is also parallel)  |
+| **`try-catch-finally` error handling?**        |     ✅      |   ✅   | Same model of error handling with `Error` and `Exception`                         |
+| **`class` and `interface` inheritance?**       |     ✅      |   ✅   | Same model of single-`class` inheritance and implementing multiple interfaces     |
+| **Mix of OOP and functional paradigms?**       |     ✅      |   ✅   | Same mix of object-oriented and functional paradigms; not strictly in either camp |
+| **Functions as first class objects?**          |     ✅      |   ✅   | Same approach to functions as first-class objects                                 |
+| **Lambda expressions and closures?**           |     ✅      |   ✅   | Same exact syntax for lambda expressions and closures                             |
+| **Generics?**                                  |     ✅      |   ✅   | Same use of generics for classes, interfaces, functions, and variables            |
+| **Tuples? Anonymous types?**                   |     ✅      |   ✅   | Both have flexible ways of representing objects as shapes                         |
 
 It is not just that they have a large crossover of language features, it is also that they are remarkably similar in their syntax.  Just a preview from some of the other sections covered in this guide:
 
@@ -208,11 +216,11 @@ Many teams find themselves outgrowing Node.js and TypeScript ***on the backend**
 
 If we look at the lifecycle of a codebase from dev-to-build-to-runtime, the problem becomes clear:
 
-|Lifecycle|TypeScript|C#|
-|--|--|--|
-|**Dev**|Types present and help developers determine correctness|Ditto!|
-|**Build**|Types inspected across the codebase to ensure correctness of the application as the codebase is transformed into JavaScript which is what is actually shipped out.|C# is compiled into an [intermediate language (IL)](https://learn.microsoft.com/en-us/dotnet/standard/managed-code#intermediate-language--execution) or native binary (via [ahead of time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)) that runs on the .NET runtime.|
-|**Runtime**|*Types no longer present* 😱 to enforce correctness of data so another mechanism is needed (schema validation) to ensure correctness and guard against invalid data from sneaking in. [Zod](https://zod.dev), [Valibot](https://valibot.dev), or other schema validators are necessary.|Type metadata still present and enforced at runtime 💪!  Runtime errors happen when there's a type mismatch at a boundary (typically serialization).  The difference is that this is "free" as a JSON payload is transformed into managed C# objects.|
+| Lifecycle   | TypeScript                                                                                                                                                                                                                                                                             | C#                                                                                                                                                                                                                                                                                                                |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dev**     | Types present and help developers determine correctness                                                                                                                                                                                                                                | Ditto!                                                                                                                                                                                                                                                                                                            |
+| **Build**   | Types inspected across the codebase to ensure correctness of the application as the codebase is transformed into JavaScript which is what is actually shipped out.                                                                                                                     | C# is compiled into an [intermediate language (IL)](https://learn.microsoft.com/en-us/dotnet/standard/managed-code#intermediate-language--execution) or native binary (via [ahead of time compilation (AOT)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/)) that runs on the .NET runtime. |
+| **Runtime** | *Types no longer present* 😱 to enforce correctness of data so another mechanism is needed (schema validation) to ensure correctness and guard against invalid data from sneaking in. [Zod](https://zod.dev), [Valibot](https://valibot.dev), or other schema validators are necessary. | Type metadata still present and enforced at runtime 💪!  Runtime errors happen when there's a type mismatch at a boundary (typically serialization).  The difference is that this is "free" as a JSON payload is transformed into managed C# objects.                                                              |
 
 ::: info Should you use C# for web front-ends?
 We're only considering backends here; I do not think that .NET-based front-ends (e.g. Blazor) are competitive in all use cases.

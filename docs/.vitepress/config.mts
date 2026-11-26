@@ -72,6 +72,10 @@ export default defineConfig({
         text: "Guide",
         items: [
           { text: "Intro and Motivation", link: "/pages/intro-and-motivation" },
+          {
+            text: "C# for the AI Age",
+            link: "/pages/csharp-for-the-ai-age",
+          },
           { text: "Getting Started", link: "/pages/getting-started" },
           {
             text: "Basics",
@@ -197,6 +201,10 @@ export default defineConfig({
               {
                 text: "🚧 Build for Other Platforms?",
                 link: "/pages/how-to/cross-platform-build",
+              },
+              {
+                text: "🚧 Find Useful Packages?",
+                link: "/pages/how-to/find-useful-packages",
               },
             ],
           },
