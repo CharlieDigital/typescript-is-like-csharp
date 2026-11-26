@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.2",
+  "info": {
+    "title": "openapi-api | v1",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/contacts": {
+      "get": {
+        "tags": [
+          "Contacts"
+        ],
+        "operationId": "ListContacts",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Contact"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Contacts"
+        ],
+        "operationId": "CreateContact",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContactRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contact"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Contact": {
+        "required": [
+          "id",
+          "firstName",
+          "lastName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Unique contact identifier.",
+            "format": "int32"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "Contact's first name."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Contact's last name."
+          }
+        },
+        "description": "A contact stored by the API."
+      },
+      "CreateContactRequest": {
+        "required": [
+          "firstName",
+          "lastName"
+        ],
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "Contact's first name."
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Contact's last name."
+          }
+        },
+        "description": "Payload for creating a contact."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Contacts"
+    }
+  ]
+}

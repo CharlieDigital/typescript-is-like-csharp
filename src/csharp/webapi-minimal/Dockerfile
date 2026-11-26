@@ -1,5 +1,5 @@
 # Build layer
-FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /app
 
 # Our project layer so we only update on new deps
@@ -11,7 +11,7 @@ COPY ./Program.cs ./Program.cs
 RUN dotnet publish ./webapi-minimal.csproj -o /app/published-app --configuration Release
 
 # Runtime layer
-FROM mcr.microsoft.com/dotnet/aspnet:9.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 COPY --from=build /app/published-app /app
 

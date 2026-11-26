@@ -1,3 +1,7 @@
+// Demonstrates: Extension members
+// Guide: docs/pages/intermediate/extension-methods.md#extension-members
+// Run:   dotnet run src/csharp/fileapps/intermediate/extension-methods/extension-members.cs
+
 var contact = new Contact("Didi", "Cheng");
 Console.WriteLine(contact.DisplayName);
 

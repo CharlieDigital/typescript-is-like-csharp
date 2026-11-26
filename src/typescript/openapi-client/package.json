@@ -1,0 +1,17 @@
+{
+  "name": "openapi-client",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "kubb generate",
+    "generate:watch": "kubb generate --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@kubb/plugin-fetch": "^6.7.0",
+    "@kubb/plugin-ts": "^5.7.4",
+    "kubb": "^5.27.1",
+    "typescript": "^5.8.2"
+  }
+}

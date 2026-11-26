@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OpenApiExample</RootNamespace>
+
+    <!-- Emit XML doc comments so Microsoft.AspNetCore.OpenApi includes them in the spec -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- Optional: suppress warnings for members without XML comments -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- Build-time OpenAPI export (pin 3.1 so OpenAPI validators like Kubb validate cleanly) -->
+    <OpenApiDocumentsDirectory>../../typescript/openapi-client/src/api</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name api-spec --openapi-version OpenApi3_1</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <OpenApiGenerateDocuments>false</OpenApiGenerateDocuments>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server" Version="11.0.0">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Scrutor" Version="7.0.0" />
+  </ItemGroup>
+
+</Project>
