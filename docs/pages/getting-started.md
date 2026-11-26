@@ -2,7 +2,41 @@
 
 ## Get the SDK
 
-To get started with .NET, you can download the .NET 11 SDK for your platform from [the official download page](https://dotnet.microsoft.com/en-us/download/dotnet/11.0).  If you use [`mise`](https://mise.jdx.dev/), this repo also includes a `mise.toml` that pins `.NET 11` (along with Node and Yarn for the docs).
+To get started with .NET, you can download the .NET 11 SDK for your platform from [the official download page](https://dotnet.microsoft.com/en-us/download/dotnet/11.0), or install it with [`mise`](https://mise.jdx.dev/) (this repo includes a `mise.toml` that pins `.NET 11`, Node, and Yarn).
+
+### Quick Setup with `mise`
+
+If you'd rather not manage SDK installers by hand, [`mise`](https://mise.jdx.dev/getting-started.html) manages `.NET`, Node, Yarn, and Bun from one CLI.  Install it for your platform (the shell-specific scripts also wire up shell activation):
+
+::: code-group
+
+```shell [macOS (zsh)]
+curl -fsSL https://mise.run/zsh | sh
+# Restart your terminal, or: source ~/.zshrc
+```
+
+```shell [Linux (bash)]
+curl -fsSL https://mise.run/bash | sh
+# Restart your terminal, or: source ~/.bashrc
+```
+
+```powershell [Windows (PowerShell)]
+irm https://mise.run/powershell | iex
+# Or via winget: winget install jdx.mise
+```
+
+:::
+
+Then install `.NET 11` (or pull all pinned tools from this repo's `mise.toml`):
+
+```shell
+# Inside this repo (reads mise.toml: .NET 11, Node 24, Yarn 4)
+mise trust && mise install
+
+# Or install .NET 11 globally on your machine
+mise use -g dotnet@11
+dotnet --version # 11.0.x
+```
 
 ::: info 🙋🏻‍♀️ Do I need Windows to write C#?
 Definitely not!  That's a myth and one of the purposes of this guide is to help shed these myths!
