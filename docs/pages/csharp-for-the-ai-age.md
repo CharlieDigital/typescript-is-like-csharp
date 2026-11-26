@@ -200,30 +200,30 @@ Something that doesn't change is that *C# is still fast*.  In fact, I would make
 
 The .NET runtime is very competitive and up there with Rust and Go.  Why does this matter?  At the end of the day, runtime performance (in terms of request throughput) and efficiency (in terms of memory usage) result in a more compact infrastructure footprint for the same volume and cost.
 
-For example, comparing ElysiaJS on Bun vs Carter on .NET minimal web APIs across key HTTP/1.1 throughput profiles (each cell lists requests per second, p99 latency, and RAM; the throughput leader is in bold):
+For example, comparing Hono and ElysiaJS on Bun, Carter on .NET minimal web APIs, FastAPI on Python, and Spring Boot on Java across key [HttpArena](https://http-arena.com/) HTTP/1.1 throughput profiles (each cell lists requests per second and p99 latency, with RAM on the second line; the throughput leader is in **bold** and the memory winner is in ***bold italic***):
 
-| Profile                        | Elysia                          | Carter (.NET)                     |
-| ------------------------------ | ------------------------------- | --------------------------------- |
-| **Baseline** (4,096 conns)     | **1,446,994**, 8.58ms, 1.9 GiB  | 1,398,551, **7.62ms**, 344 MiB    |
-| **Short-lived** (4,096 conns)  | **1,264,437**, 11.90ms, 1.9 GiB | 460,816, 12.30ms, 117 MiB         |
-| **Async Delay** (32,000 conns) | **1,155,316**, 47.40ms, 5.8 GiB | 942,839, 85.80ms, 1.4 GiB         |
-| **JSON Comp** (4,096 conns)    | 322,182, 29.60ms, 2.2 GiB       | **395,625**, 36.00ms, 573 MiB     |
-| **JSON Comp** (16,384 conns)   | 330,432, 81.80ms, 2.5 GiB       | **382,893**, **67.60ms**, 856 MiB |
-| **JSON TLS** (4,096 conns)     | **925,608**, 36.49ms, 1.9 GiB   | 566,579, 130.50ms, 878 MiB        |
+| Profile                        | Hono (Bun)                       | Elysia (Bun)                      | Carter (.NET)                         | FastAPI (Python)              | Spring Boot (Java)           |
+| ------------------------------ | -------------------------------- | --------------------------------- | ------------------------------------- | ----------------------------- | ---------------------------- |
+| **Baseline** (4,096 conns)     | 1,305,614, 8.60ms<br>1.8 GiB     | **1,446,994**, 8.58ms<br>1.9 GiB  | 1,398,551, 7.62ms<br>***344 MiB***    | 298,664, 21.30ms<br>4.9 GiB   | 259,473, 16.10ms<br>2.5 GiB  |
+| **Short-lived** (4,096 conns)  | 1,157,751, 12.30ms<br>1.8 GiB    | **1,264,437**, 11.90ms<br>1.9 GiB | 460,816, 12.30ms<br>***117 MiB***     | 273,929, 79.20ms<br>6.2 GiB   | 208,860, 18.20ms<br>2.4 GiB  |
+| **Async Delay** (32,000 conns) | 991,391, 58.50ms<br>6.1 GiB      | **1,155,316**, 47.40ms<br>5.8 GiB | 942,839, 85.80ms<br>1.4 GiB           | 190,420, 284.60ms<br>6.0 GiB  | 19,167, 1.11s<br>***1.3 GiB*** |
+| **JSON Comp** (4,096 conns)    | 58,990, 154.40ms<br>9.6 GiB      | 322,182, 29.60ms<br>2.2 GiB       | **395,625**, 36.00ms<br>***573 MiB*** | 101,178, 537.40ms<br>5.1 GiB  | 198,628, 20.10ms<br>2.4 GiB  |
+| **JSON Comp** (16,384 conns)   | 53,102, 568.40ms<br>13.0 GiB     | 330,432, 81.80ms<br>2.5 GiB       | **382,893**, 67.60ms<br>***856 MiB*** | 98,959, 717.50ms<br>5.2 GiB   | 183,986, 55.90ms<br>2.6 GiB  |
+| **JSON TLS** (4,096 conns)     | 627,740, 145.45ms<br>2.7 GiB     | **925,608**, 36.49ms<br>1.9 GiB   | 566,579, 130.50ms<br>***878 MiB***    | 133,489, 131.52ms<br>5.1 GiB  | 188,030, -<br>3.2 GiB        |
 
-Notice that Carter takes both compressed JSON profiles (+23% at 4,096 connections) and edges out Elysia on Baseline p99 (7.62ms vs 8.58ms), ***while using 3x to 6x less memory across the board***.
+Notice that Carter takes both compressed JSON profiles (ahead of Elysia, Hono, Spring Boot, and ~4x FastAPI) and ***wins memory on 5 of the 6 throughput profiles***.
 
 Now look at **Latency-10K** (a steady 10,000 requests per second over 1,024 connections), which is closer to a typical production workload than a saturation test:
 
-| Latency-10K | Elysia              | Carter (.NET)           |
-| ----------- | ------------------- | ----------------------- |
-| **Score**   | 34.6                | **49.9**                |
-| **p99**     | 660us               | **118us**               |
-| **CPU**     | 857.9% (~8.6 cores) | **130.2%** (~1.3 cores) |
-| **RAM**     | 1.7 GiB             | **153 MiB**             |
+| Latency-10K | Hono (Bun)          | Elysia (Bun)        | Carter (.NET)       | FastAPI (Python)    | Spring Boot (Java)     |
+| ----------- | ------------------- | ------------------- | ------------------- | ------------------- | ---------------------- |
+| **Score**   | 37.4                | 34.6                | 49.9                | 28.7                | **50.5**               |
+| **p99**     | 513us               | 660us               | **118us**           | 590us               | 184us                  |
+| **CPU**     | 734.4% (~7.3 cores) | 857.9% (~8.6 cores) | 130.2% (~1.3 cores) | 274.3% (~2.7 cores) | **82.9%** (~0.8 cores) |
+| **RAM**     | 1.6 GiB             | 1.7 GiB             | ***153 MiB***       | 4.9 GiB             | 510 MiB                |
 
 ::: tip 🔑 Key takeaway
-C# offers a great balance of ergonomics and approachability while competing very favorably with Rust and Go (Java memory consumption is off the charts...).  For high throughput applications, a C# backend will net lower spend versus Node or Java.
+C# offers a great balance of ergonomics and approachability while competing very favorably with Rust and Go (Java memory consumption is off the charts...).  For high throughput applications, a C# backend will net lower spend versus Node or Java. In the AI age, ***you should seriously consider avoiding Python for CRUD APIs***.
 :::
 
 ## AI Exploits and Supply Chain Hacks
