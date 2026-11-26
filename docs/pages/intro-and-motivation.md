@@ -568,6 +568,8 @@ Performance is probably the wrong way to think about the delta between something
 
 While it's true that C# is an excellent choice in the enterprise, it's also used in game engines like [Unity](https://unity.com/how-to/programming-unity) and [Godot](https://docs.godotengine.org/en/stable/tutorials/scripting/c_sharp/index.html).  This myth may have roots in the reality that early on in ***.NET Framework's*** life, the only tooling available was enterprise licenses for Visual Studio.  The modern .NET tooling in VS Code and Rider makes working with C# free and a really great experience whether you're an indie developer, small startup, mid-size business, or enterprise scale!
 
-## Ready to Dive In?
+## Does C# Even Matter in the AI Age?
 
-If any of this rang true to you, let's dive in and see why C# and .NET might be right for your team!
+If you've reached all the ways here (🙌) then you may also be thinking: *does any of this even matter when AI is writing most of the code?*
+
+Indeed it does! In the age of AI, C# is perhaps *an even more compelling option*!

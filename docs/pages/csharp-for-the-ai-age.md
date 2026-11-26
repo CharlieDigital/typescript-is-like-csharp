@@ -274,3 +274,7 @@ This series walks through a "clean-room", ground-up setup of a modern .NET codeb
 
 It is designed to help teams understand each of the technical decisions that go into the scaffolding so that teams understand the underlying reasoning and mechanics instead of a set of mystery skills.
 :::
+
+## Ready to Dive In?
+
+If any of this rang true to you, let's dive in and see why C# and .NET might be right for your team!
