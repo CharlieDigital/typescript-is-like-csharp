@@ -65,5 +65,10 @@
       "bold": true,
       "italic": true
     }
-  ]
+  ],
+  "dotnetAcquisitionExtension.sharedExistingDotnetPath": "/Users/cchen/.local/share/mise/shims/dotnet",
+  "debug.javascript.defaultRuntimeExecutable": {
+    "pwa-node": "/Users/cchen/.local/share/mise/shims/node"
+  },
+  "oxc.path.node": "/Users/cchen/.local/share/mise/shims/node"
 }

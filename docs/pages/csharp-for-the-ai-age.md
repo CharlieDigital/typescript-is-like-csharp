@@ -1,8 +1,8 @@
 # C# for the AI Age
 
-In this AI age, should you still care about the programming language?  The runtime?  Why not write everything in Rust?
+In this AI age, should teams still care about the programming language?  The runtime?  Why not write everything in Rust?
 
-These are questions that many teams are probably asking themselves now as AI coding has exploded since I first wrote this guide.  In the past, developer coming from a TypeScript background would likely have been reluctant to write Rust because of the lift in both syntax and runtime model.  Now with AI, those are less of a concern.
+These are questions that many teams are probably asking themselves now as AI coding has exploded since I first wrote this guide.  In the past, developers coming from a TypeScript background would likely have been reluctant to write Rust because of the lift in both syntax and runtime model.  Now with AI, those are less of a concern.
 
 But perhaps teams should consider an alternate: now that a team can write code in any language and runtime, *should they choose C# and .NET*?
 
@@ -175,9 +175,9 @@ The JS/TS ecosystem is notorious for the variety of tooling available.  Node, De
 
 .NET's all-in-one `dotnet` has been stable, well documented, and reduces the choices and ambiguity in the workspace.
 
-The language and platform have also been remarkably stable since the .NET Framework and .NET Core split with retention of feature support being extremely high (to the extent that many consider C#'s keyword space to be bloated).
+The language and platform have also been remarkably stable since the .NET Framework and .NET Core split with retention of feature support being extremely high (to the extent that many consider C#'s keyword space to be bloated).  While Go is still figuring out generics and Java is still maturing Project Loom, C# has seen very little language level churn.
 
-While Rust is all the rage, .NET still has many benefits for teams that want to move fast.  Hot reload, fast incremental builds, great platform tooling, and good ergonomics still make it a great choice for backend web APIs.
+Of course Rust is all the rage, but .NET still has many benefits for teams that want to move fast.  Hot reload, fast incremental builds, great platform tooling, and good ergonomics still make it a great choice for backend web APIs.
 
 |Aspect|.NET (C#)|Rust|
 |--|--|--|
