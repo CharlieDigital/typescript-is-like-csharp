@@ -14,11 +14,11 @@ Check out the published docs ***and please leave feedback***!
 
 ## Editions
 
-| Language | Link | AI Translated |
-| --- | --- | --- |
-| TypeScript | https://typescript-is-like-csharp.chrlschn.dev | No |
-| Python | https://python-is-like-csharp.chrlschn.dev | Yes |
-| Rust | https://rust-is-like-csharp.chrlschn.dev | Yes |
+| Language | Guide | Repo | AI Translated |
+| --- | --- | --- | --- |
+| TypeScript | https://typescript-is-like-csharp.chrlschn.dev | https://github.com/CharlieDigital/typescript-is-like-csharp | No |
+| Python | https://python-is-like-csharp.chrlschn.dev | https://github.com/CharlieDigital/python-is-like-csharp | Yes |
+| Rust | https://rust-is-like-csharp.chrlschn.dev | https://github.com/CharlieDigital/rust-is-like-csharp | Yes |
 
 ## Contributing
 
