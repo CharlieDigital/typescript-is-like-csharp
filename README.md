@@ -12,6 +12,14 @@ I hope that these docs can help convince you that C# is a very realistic pathway
 
 Check out the published docs ***and please leave feedback***!
 
+## Editions
+
+| Language | Link | AI Translated |
+| --- | --- | --- |
+| TypeScript | https://typescript-is-like-csharp.chrlschn.dev | No |
+| Python | https://python-is-like-csharp.chrlschn.dev | Yes |
+| Rust | https://rust-is-like-csharp.chrlschn.dev | Yes |
+
 ## Contributing
 
 👋🏼 Hey there, interested in contributing?
